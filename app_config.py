@@ -249,7 +249,7 @@ SUPPORT_DESC = """支持 CantoFlow 研發
 
 SUPPORT_NOTE_TEXT = """支持研發（自願）
 本產品為免費開源，所有核心功能可免費使用。
-贊助屬自願支持，不會影響功能使用。"""
+是否贊助，全憑自願，不會影響功能使用。"""
 
 SUPPORT_LINKS = [
     ("PayMe", "https://payme.hsbc/kanaoda", "qr:payme"),
