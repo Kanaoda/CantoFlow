@@ -1,0 +1,7 @@
+Copyright (c) 2026 Kanaoda. All rights reserved.
+
+本軟件及其相關文件、介面設計、品牌名稱與圖示，均屬 Kanaoda 所有。
+除非另有書面授權，任何人不得對本軟件進行未經授權之重製、散布、轉售、
+反向工程（法律明文允許者除外）或用於違法用途。
+
+本產品包含第三方開源元件，相關著作權與授權條款請參閱 THIRD_PARTY_LICENSES.txt。

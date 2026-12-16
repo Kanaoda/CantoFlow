@@ -1,0 +1,22 @@
+Third-party licenses notice
+===========================
+
+This product uses open-source components. Please review each project's license:
+
+- faster-whisper
+- ctranslate2
+- PyQt6
+- opencc-python-reimplemented
+- pyaudio
+- keyboard
+- pyautogui
+- pyperclip
+- pywin32
+- numpy
+- scipy
+
+Model licenses:
+- Whisper model files and any fine-tuned model files follow their respective upstream licenses
+  on the original model hosting pages.
+
+Before public release, replace this file with full license texts and exact version mappings.

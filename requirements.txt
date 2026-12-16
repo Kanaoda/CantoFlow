@@ -1,0 +1,13 @@
+faster-whisper
+pyaudio
+keyboard
+pyautogui
+pyperclip
+pywin32
+PyQt6
+numpy
+scipy
+opencc-python-reimplemented
+psutil
+requests
+huggingface_hub

@@ -1,0 +1,11 @@
+{
+  "model_id": "cantonese",
+  "speed_mode": "fast",
+  "use_gpu": true,
+  "preload_model_on_start": true,
+  "mic_device_index": null,
+  "hotkey_combo": "ctrl+down",
+  "minimize_tip_shown": true,
+  "compact_mode": false,
+  "input_gain": 2.7
+}

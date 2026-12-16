@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*$py.class
+dist/
+build/
+build_encrypted/
+models/
+_dev_data/
+.dev_data/
+scratch/
+*.log
+.env
+.venv/
+venv/
