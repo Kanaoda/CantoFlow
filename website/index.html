@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CantoFlow 粵語流｜離線廣東話語音輸入</title>
+  <meta name="description" content="CantoFlow 粵語流是專為香港人而設的離線廣東話語音輸入。沒有網絡時，仍可在任何輸入欄用語音輸入，並支援自定義熱詞庫。Windows 10/11 一鍵安裝。" />
+  <meta name="keywords" content="CantoFlow,粵語流,廣東話語音輸入,粵語語音輸入,香港語音輸入,離線語音輸入,Cantonese speech to text,Cantonese dictation,Hong Kong voice typing,Kanaoda" />
+  <meta name="author" content="Kanaoda" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://kanaoda.github.io/CantoFlow/" />
+  <link rel="alternate" hreflang="zh-HK" href="https://kanaoda.github.io/CantoFlow/" />
+  <link rel="alternate" hreflang="en" href="https://kanaoda.github.io/CantoFlow/#english" />
+  <meta property="og:title" content="CantoFlow 粵語流｜離線廣東話語音輸入" />
+  <meta property="og:description" content="沒有網絡時，仍可在任何輸入欄用廣東話語音輸入。語音和文字都留在自己電腦。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kanaoda.github.io/CantoFlow/" />
+  <meta property="og:image" content="https://kanaoda.github.io/CantoFlow/assets/app-icon.png" />
+  <meta property="og:locale" content="zh_HK" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="CantoFlow 粵語流" />
+  <meta name="twitter:description" content="專為香港人而設的離線廣東話語音輸入。" />
+  <meta name="twitter:image" content="https://kanaoda.github.io/CantoFlow/assets/app-icon.png" />
+  <link rel="icon" href="assets/app-icon.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "CantoFlow 粵語流",
+        "url": "https://kanaoda.github.io/CantoFlow/",
+        "description": "專為香港人而設的離線廣東話語音輸入",
+        "inLanguage": "zh-HK",
+        "author": {
+          "@type": "Person",
+          "name": "Kanaoda",
+          "url": "https://github.com/Kanaoda"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "CantoFlow 粵語流",
+        "alternateName": ["CantoFlow", "粵語流", "粵語流輸入"],
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Windows 10, Windows 11",
+        "description": "沒有網絡時，仍可在任何輸入欄用廣東話語音輸入，並支援自定義熱詞庫。",
+        "url": "https://kanaoda.github.io/CantoFlow/",
+        "downloadUrl": "https://github.com/Kanaoda/CantoFlow/releases/download/v1.0.0/CantoFlow_Setup_v1.0.0.exe",
+        "installUrl": "https://github.com/Kanaoda/CantoFlow/releases/tag/v1.0.0",
+        "softwareVersion": "1.0.0",
+        "fileSize": "103.1 MB",
+        "codeRepository": "https://github.com/Kanaoda/CantoFlow",
+        "image": "https://kanaoda.github.io/CantoFlow/assets/app-icon.png",
+        "author": {
+          "@type": "Person",
+          "name": "Kanaoda",
+          "url": "https://github.com/Kanaoda"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "HKD"
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --ink: #f4efe6;
+      --muted: #c8bfb2;
+      --line: rgba(244, 239, 230, 0.14);
+      --paper: #12110f;
+      --paper-2: #1b1916;
+      --accent: #e2b15a;
+      --accent-ink: #1a140c;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+      --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-display: "Noto Serif TC", "Noto Sans TC", serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.7;
+      background:
+        radial-gradient(900px 480px at 12% -10%, rgba(226, 177, 90, 0.16), transparent 58%),
+        radial-gradient(760px 420px at 100% 0%, rgba(255, 255, 255, 0.05), transparent 50%),
+        linear-gradient(180deg, #161411 0%, var(--paper) 48%, #0c0b0a 100%);
+      min-height: 100vh;
+    }
+
+    a { color: inherit; }
+
+    .shell {
+      width: min(1120px, calc(100% - 2.4rem));
+      margin: 0 auto;
+    }
+
+    .topnav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.15rem 0 0.5rem;
+    }
+
+    .topnav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .topnav-brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .topnav-links {
+      display: flex;
+      gap: 1.1rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .topnav-links a {
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+
+    .topnav-links a:hover {
+      color: var(--ink);
+      border-bottom-color: var(--line);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(220px, 0.7fr);
+      gap: 2rem;
+      align-items: center;
+      padding: 2.4rem 0 3.2rem;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .brand-mark img {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 4.1rem);
+      line-height: 1.05;
+      margin: 0;
+      letter-spacing: 0.03em;
+    }
+
+    h1 span {
+      display: block;
+      margin-top: 0.45rem;
+      font-family: var(--font-sans);
+      font-size: 0.34em;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+    }
+
+    .lede {
+      max-width: 34rem;
+      margin: 1.15rem 0 1.5rem;
+      color: #e7dfd2;
+      font-size: clamp(1.05rem, 1.7vw, 1.22rem);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.9rem;
+      padding: 0.72rem 1.2rem;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink) !important;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ink) !important;
+    }
+
+    .hero-art {
+      justify-self: end;
+      width: min(100%, 280px);
+      padding: 1.1rem 1rem 0.4rem;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: linear-gradient(180deg, #1d1b18, #100f0d);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-art img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .section {
+      padding: 2.8rem 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      margin: 0 0 0.55rem;
+    }
+
+    .section-lead {
+      margin: 0 0 1.4rem;
+      color: var(--muted);
+      max-width: 40rem;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.3rem 2.2rem;
+    }
+
+    .point strong,
+    .feature strong {
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .point p,
+    .feature p,
+    .note,
+    li {
+      color: var(--muted);
+    }
+
+    .point p,
+    .feature p { margin: 0; }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.9rem;
+      margin-top: 1.2rem;
+    }
+
+    .fact {
+      padding: 1rem 1.05rem;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .fact b {
+      display: block;
+      color: var(--ink);
+      font-size: 1.05rem;
+    }
+
+    ol, ul { padding-left: 1.2rem; }
+    li { margin: 0.35rem 0; }
+
+    .english {
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 2.2rem 0 3.2rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .foot-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin: 0.7rem 0 1rem;
+    }
+
+    .foot-links a {
+      text-decoration: none;
+      border-bottom: 1px solid var(--line);
+    }
+
+    @media (max-width: 860px) {
+      .hero,
+      .split,
+      .facts { grid-template-columns: 1fr; }
+      .hero-art { justify-self: start; width: min(100%, 220px); }
+      .topnav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="shell topnav">
+    <a class="topnav-brand" href="#top">
+      <img src="assets/app-icon.png" alt="CantoFlow 粵語流圖示" width="38" height="38" />
+      CantoFlow
+    </a>
+    <nav class="topnav-links" aria-label="頁內連結">
+      <a href="#download">下載</a>
+      <a href="#install">安裝</a>
+      <a href="#use">使用</a>
+      <a href="#support">支持</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="shell hero">
+      <div>
+        <div class="brand-mark">
+          <img src="assets/app-icon.png" alt="" width="72" height="72" />
+          <h1>粵語流<span>CantoFlow · by Kanaoda</span></h1>
+        </div>
+        <p class="lede">專為香港人而設的離線廣東話語音輸入。沒有網絡時，仍可在任何輸入欄用語音輸入，並可用自定義熱詞庫提高常用詞的辨識。</p>
+        <div class="actions" id="download">
+          <a class="btn btn-primary" href="https://github.com/Kanaoda/CantoFlow/releases/download/v1.0.0/CantoFlow_Setup_v1.0.0.exe">下載一鍵安裝檔</a>
+          <a class="btn btn-secondary" href="https://github.com/Kanaoda/CantoFlow">GitHub 倉庫</a>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <img src="assets/calligraphy.png" alt="粵語流書法" width="694" height="1103" />
+      </figure>
+    </section>
+
+    <section class="shell section" id="about">
+      <h2>為甚麼適合香港人</h2>
+      <p class="section-lead">講完就出字。語音和文字都留在自己電腦，模型下載完成後可以完全離線使用。</p>
+      <div class="split">
+        <div class="point">
+          <strong>廣東話口語優先</strong>
+          <p>適合日常說話，也可在 Word、瀏覽器、對話框等任何輸入欄直接輸入。</p>
+        </div>
+        <div class="point">
+          <strong>離線使用</strong>
+          <p>第一次下載模型需要網絡。下載完成後，辨識在本機進行。</p>
+        </div>
+        <div class="point">
+          <strong>自定義熱詞庫</strong>
+          <p>人名、公司名、常用詞都可以自己加入，提高常用詞的辨識。</p>
+        </div>
+        <div class="point">
+          <strong>免費使用核心功能</strong>
+          <p>支持作者是自願的。支持與否都不影響功能。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell section" id="install">
+      <h2>安裝環境與下載</h2>
+      <p class="section-lead">Windows 10 或 Windows 11，64 位元。不需要另外安裝 Python。建議記憶體 8 GB 或以上，並預留至少 5 GB 可用空間。</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/Kanaoda/CantoFlow/releases/download/v1.0.0/CantoFlow_Setup_v1.0.0.exe">下載 CantoFlow_Setup_v1.0.0.exe</a>
+        <a class="btn btn-secondary" href="https://github.com/Kanaoda/CantoFlow/releases/tag/v1.0.0">查看 Release</a>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>103.1 MB</b>安裝檔</div>
+        <div class="fact"><b>372.5 MB</b>安裝後主程式</div>
+        <div class="fact"><b>約 3.0 GB</b>廣東話加強版語音模型</div>
+      </div>
+      <p class="note">通用加強版語音模型約 3.1 GB，通用輕量版約 1.5 GB。預設安裝位置是 <code>C:\Program Files\Kanaoda\CantoFlow</code>，安裝時可自選位置。</p>
+      <ol>
+        <li>下載並執行安裝檔。</li>
+        <li>安裝完成後啟動 CantoFlow。</li>
+        <li>如果本機還沒有模型，程式會引導下載。</li>
+      </ol>
+    </section>
+
+    <section class="shell section" id="use">
+      <h2>怎樣使用</h2>
+      <div class="split">
+        <div class="feature">
+          <strong>語音輸入</strong>
+          <p>打開要輸入的地方，長按 Ctrl + ↓ 開始講。放開後，文字會輸入游標位置。</p>
+        </div>
+        <div class="feature">
+          <strong>更改熱鍵</strong>
+          <p>設定 → 音訊 → 錄音快捷鍵 → 開始擷取。熱鍵必須是 Ctrl 加另一個鍵，然後按「儲存並關閉」。</p>
+        </div>
+        <div class="feature">
+          <strong>自定義熱詞</strong>
+          <p>設定 → 詞庫，在「自定義熱詞庫」加入詞語。也可編輯用戶熱詞庫檔，一行一個詞。</p>
+        </div>
+        <div class="feature">
+          <strong>更換自己的模型</strong>
+          <p>把 faster-whisper / CTranslate2 模型放到 %APPDATA%\CantoFlow\models\。資料夾內要有 config.json，以及 model.bin、model.safetensors 或 pytorch_model.bin。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell section english" id="english">
+      <h2>CantoFlow</h2>
+      <p>Offline Cantonese voice typing for people in Hong Kong. Dictate into any text field without an internet connection, and keep your own hotword list. After the language model is downloaded, recognition stays on your computer.</p>
+      <p>Windows 10/11 64-bit. Python is not required. Download <a href="https://github.com/Kanaoda/CantoFlow/releases/download/v1.0.0/CantoFlow_Setup_v1.0.0.exe">CantoFlow_Setup_v1.0.0.exe</a>. Hold Ctrl + ↓ to speak, then release to type.</p>
+    </section>
+
+    <section class="shell section" id="support">
+      <h2>支持這個項目</h2>
+      <p class="section-lead">CantoFlow 由 Kanaoda 開發，目的是讓香港人在不上傳語音的情況下，仍然用得到高品質的廣東話輸入。如果你覺得它幫到你，歡迎自願支持。</p>
+      <div class="foot-links">
+        <a href="https://payme.hsbc/kanaoda">PayMe</a>
+        <a href="https://github.com/sponsors/Kanaoda">GitHub Sponsors</a>
+        <a href="https://buymeacoffee.com/Kanaoda">Buy Me a Coffee</a>
+      </div>
+      <p class="note">轉數快 FPS 和 USDT 可在安裝後的「關於與支持」查看。</p>
+    </section>
+  </main>
+
+  <footer class="shell">
+    <div>© 2026 Kanaoda 保留所有權利。</div>
+    <div class="foot-links">
+      <a href="https://github.com/Kanaoda/CantoFlow">GitHub</a>
+      <a href="https://github.com/Kanaoda/CantoFlow/releases">Releases</a>
+      <a href="https://kanaoda.github.io/AppleSuCheng/">蘋果速成</a>
+    </div>
+  </footer>
+</body>
+</html>

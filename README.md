@@ -4,6 +4,10 @@
 
 本程式的目的，是讓你在沒有網絡的情況下，仍可在任何輸入欄用語音輸入，並可用自定義熱詞庫提高常用詞的辨識。講完就出字，語音和文字都留在自己電腦。
 
+介紹與下載：
+
+[https://kanaoda.github.io/CantoFlow/](https://kanaoda.github.io/CantoFlow/)
+
 下載一鍵安裝檔：
 
 [CantoFlow_Setup_v1.0.0.exe](https://github.com/Kanaoda/CantoFlow/releases/download/v1.0.0/CantoFlow_Setup_v1.0.0.exe)
@@ -134,6 +138,10 @@ Offline Cantonese voice typing for people in Hong Kong.
 The purpose of this app is to let you dictate into any text field without an internet connection, and to support your own hotword list. After the language model is downloaded, recognition stays on your computer.
 
 CantoFlow is free to use. If it helps you, voluntary support is welcome and does not unlock extra features.
+
+Website:
+
+[https://kanaoda.github.io/CantoFlow/](https://kanaoda.github.io/CantoFlow/)
 
 Download the installer:
 
