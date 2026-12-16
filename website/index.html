@@ -275,6 +275,47 @@
     .point p,
     .feature p { margin: 0; }
 
+    .modes {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1.1rem;
+    }
+
+    .mode-card {
+      min-width: 0;
+      padding: 1.05rem 1.1rem 1.15rem;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .mode-card strong {
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .mode-card p {
+      margin: 0 0 0.9rem;
+      color: var(--muted);
+    }
+
+    .mode-shots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .mode-shots img {
+      display: block;
+      width: auto;
+      max-width: min(380px, calc(100vw - 7.4rem));
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+    }
+
     .facts {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -325,6 +366,7 @@
       .hero,
       .split,
       .facts { grid-template-columns: 1fr; }
+      .modes { grid-template-columns: minmax(0, 1fr); }
       .hero-art { justify-self: start; width: min(100%, 220px); }
       .topnav-links { display: none; }
     }
@@ -339,6 +381,7 @@
     <nav class="topnav-links" aria-label="頁內連結">
       <a href="#download">下載</a>
       <a href="#install">安裝</a>
+      <a href="#modes">介面</a>
       <a href="#use">使用</a>
       <a href="#support">支持</a>
     </nav>
@@ -405,6 +448,28 @@
       </ol>
     </section>
 
+    <section class="shell section" id="modes">
+      <h2>兩種介面</h2>
+      <p class="section-lead">平時用標準列看清楚提示和辨識結果。想少佔位置時，可縮成膠囊。</p>
+      <div class="modes">
+        <article class="mode-card">
+          <strong>標準模式</strong>
+          <p>完整主列。可以看到目前模型、錄音提示、設定，以及輸出模式。辨識完成後，句子會留在主列上，方便你覆核。</p>
+          <div class="mode-shots">
+            <img src="assets/ui-standard.png" alt="CantoFlow 標準模式，顯示長按熱鍵開始說話" width="380" height="87" />
+            <img src="assets/ui-standard-result.png" alt="CantoFlow 標準模式辨識後，主列顯示我係香港人" width="373" height="91" />
+          </div>
+        </article>
+        <article class="mode-card">
+          <strong>膠囊模式</strong>
+          <p>縮成小膠囊，只保留錄音、狀態和設定。適合一直開著，需要說話時再按。</p>
+          <div class="mode-shots">
+            <img src="assets/ui-capsule.png" alt="CantoFlow 膠囊模式" width="142" height="48" />
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section class="shell section" id="use">
       <h2>怎樣使用</h2>
       <div class="split">
@@ -424,6 +489,10 @@
           <strong>更換自己的模型</strong>
           <p>把 faster-whisper / CTranslate2 模型放到 %APPDATA%\CantoFlow\models\。資料夾內要有 config.json，以及 model.bin、model.safetensors 或 pytorch_model.bin。</p>
         </div>
+        <div class="feature">
+          <strong>翻譯質素</strong>
+          <p>轉成書面語或英文時，質素受所選模型影響。不同模型和輸出模式的效果可以差很遠，建議多試幾個組合，再選最啱自己用法的。</p>
+        </div>
       </div>
     </section>
 
@@ -431,6 +500,7 @@
       <h2>CantoFlow</h2>
       <p>Offline Cantonese voice typing for people in Hong Kong. Dictate into any text field without an internet connection, and keep your own hotword list. After the language model is downloaded, recognition stays on your computer.</p>
       <p>Windows 10/11 64-bit. Python is not required. Download <a href="https://github.com/Kanaoda/CantoFlow/releases/download/v1.0.0/CantoFlow_Setup_v1.0.0.exe">CantoFlow_Setup_v1.0.0.exe</a>. Hold Ctrl + ↓ to speak, then release to type.</p>
+      <p>The app has a full bar and a compact capsule. Translation quality depends on the selected model. Try different model and output-mode combinations.</p>
     </section>
 
     <section class="shell section" id="support">

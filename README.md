@@ -71,6 +71,22 @@ CantoFlow 由 Kanaoda 開發，目的是讓香港人在不上傳語音的情況�
 
 `%APPDATA%` 一般是 `C:\Users\你的用戶名稱\AppData\Roaming`。
 
+## 兩種介面
+
+### 標準模式
+
+完整主列。可以看到目前模型、錄音提示、設定，以及輸出模式。辨識完成後，句子會留在主列上，方便覆核。
+
+![標準模式](website/assets/ui-standard.png)
+
+![標準模式辨識結果](website/assets/ui-standard-result.png)
+
+### 膠囊模式
+
+縮成小膠囊，只保留錄音、狀態和設定。適合一直開著，需要說話時再按。
+
+![膠囊模式](website/assets/ui-capsule.png)
+
 ## 怎樣使用
 
 1. 打開要輸入文字的地方，例如 Word、瀏覽器或對話框。
@@ -78,6 +94,8 @@ CantoFlow 由 Kanaoda 開發，目的是讓香港人在不上傳語音的情況�
 3. 放開按鍵後，程式會辨識並把文字輸入游標位置。
 4. 主列上的齒輪可打開設定，用來改模型、麥克風、熱鍵、詞庫和介面。
 5. 可切換成小膠囊模式。關閉主視窗後，程式仍可留在系統匣。
+
+轉成書面語或英文時，質素受所選模型影響。不同模型和輸出模式的效果可以差很遠，建議多試幾個組合，再選最啱自己用法的。
 
 ## 怎樣更改熱鍵
 
@@ -125,7 +143,7 @@ CantoFlow 使用 faster-whisper / CTranslate2 格式的語音模型，不是任�
 ## 已知限制
 
 - 辨識結果仍需自己覆核，不適合不經檢查就用於正式文件。
-- 廣東話加強版最啱口語，但轉書面語或英文時，有機會仍輸出廣東話。
+- 廣東話加強版最啱口語，但轉書面語或英文時，有機會仍輸出廣東話。翻譯質素受模型影響，可以多試不同模型和輸出模式的組合。
 - 沒有獨立顯示卡時，辨識會較慢。
 - 熱詞開得太多，或強度過高，可能影響正常辨認。
 
@@ -151,7 +169,11 @@ Download the installer:
 
 **Install:** Windows 10/11 64-bit. Run `CantoFlow_Setup_v1.0.0.exe`. Python is not required. Default folder: `C:\Program Files\Kanaoda\CantoFlow`.
 
+**Interface:** standard bar for prompts and recognised text, or a compact capsule.
+
 **Use:** focus a text field, hold `Ctrl + ↓`, speak, then release.
+
+**Translation:** quality depends on the selected model. Try different model and output-mode combinations.
 
 **Change hotkey:** Settings → 音訊 → 錄音快捷鍵 → 開始擷取, then hold `Ctrl` and press one other key. Save before closing.
 
